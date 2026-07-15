@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MasjidConnect — Visual Design Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0E7A4D;
+  --secondary:#2ECC71;
+  --gold:#D4AF37;
+  --bg:#F8FAF7;
+  --surface:#FFFFFF;
+  --text:#1E293B;
+  --text2:#64748B;
+  --error:#EF4444;
+  --success:#22C55E;
+  --warning:#F59E0B;
+  --border:rgba(15,23,42,0.07);
+  --shadow:0 8px 24px rgba(15,23,42,0.08);
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+}
+[data-theme="dark"]{
+  --primary:#22C55E;
+  --bg:#0F172A;
+  --surface:#1E293B;
+  --text:#F1F5F9;
+  --text2:#94A3B8;
+  --border:rgba(255,255,255,0.08);
+  --shadow:none;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0b0e14;
+  color:var(--text);
+  padding:40px 32px 120px;
+}
+.arabic{font-family:'Noto Naskh Arabic',serif; line-height:1.9;}
+
+/* ---- top toolbar ---- */
+.toolbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  background:#111827; border:1px solid #263041; border-radius:16px;
+  padding:16px 24px; margin-bottom:40px; color:#fff;
+}
+.toolbar h1{font-size:18px; font-weight:700;}
+.toolbar p{font-size:12.5px; color:#94A3B8; margin-top:2px;}
+.theme-toggle{
+  display:flex; gap:8px; background:#1E293B; padding:6px; border-radius:999px;
+}
+.theme-toggle button{
+  border:none; padding:8px 18px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:600;
+  cursor:pointer; background:transparent; color:#94A3B8; transition:.2s;
+}
+.theme-toggle button.active{background:#0E7A4D; color:#fff;}
+
+/* ---- board layout ---- */
+.board-section{margin-bottom:56px;}
+.board-section > h2{
+  color:#fff; font-size:15px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  margin-bottom:20px; padding-left:4px; border-left:3px solid var(--gold);
+  padding-left:12px;
+}
+.board-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:44px;
+}
+.frame-wrap{display:flex; flex-direction:column; align-items:center;}
+.frame-label{color:#94A3B8; font-size:12px; font-weight:600; margin-bottom:10px; letter-spacing:.03em;}
+
+/* ---- phone frame ---- */
+.phone{
+  width:340px; height:720px; background:var(--bg); border-radius:38px;
+  border:8px solid #05070c; box-shadow:0 20px 60px rgba(0,0,0,.5);
+  overflow:hidden; position:relative; color:var(--text);
+  font-size:13.5px; display:flex; flex-direction:column;
+}
+.statusbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 22px 4px; font-size:12px; font-weight:600; color:var(--text);
+}
+.notch{
+  position:absolute; top:8px; left:50%; transform:translateX(-50%);
+  width:100px; height:22px; background:#05070c; border-radius:14px; z-index:10;
+}
+.screen-body{flex:1; overflow-y:auto; padding:6px 20px 90px;}
+.screen-body::-webkit-scrollbar{display:none;}
+
+/* ---- typography ---- */
+h3.heading-l{font-size:26px; font-weight:700; color:var(--text);}
+h3.heading-m{font-size:20px; font-weight:700; color:var(--text);}
+h3.heading-s{font-size:16.5px; font-weight:600; color:var(--text);}
+p.body-s{font-size:12.5px; color:var(--text2); line-height:1.5;}
+
+/* ---- shared components ---- */
+.card{
+  background:var(--surface); border-radius:var(--radius-md); padding:16px;
+  box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:14px;
+}
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border:none; border-radius:14px; padding:14px; font-family:inherit; font-weight:600; font-size:14px;
+  cursor:pointer; width:100%;
+}
+.btn-primary{background:var(--primary); color:#fff;}
+.btn-secondary{background:transparent; border:1.5px solid var(--primary); color:var(--primary);}
+.btn-ghost{background:transparent; color:var(--text2); font-weight:500;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b8912b); color:#1E293B;}
+.input{
+  width:100%; padding:14px 16px; border-radius:14px; border:1.5px solid var(--border);
+  background:var(--surface); color:var(--text); font-family:inherit; font-size:13.5px; margin-bottom:12px;
+}
+.chip{
+  display:inline-flex; padding:7px 14px; border-radius:999px; font-size:12px; font-weight:600;
+  border:1.5px solid var(--border); color:var(--text2); margin-right:8px; margin-bottom:8px;
+}
+.chip.active{background:var(--primary); border-color:var(--primary); color:#fff;}
+.avatar{width:44px; height:44px; border-radius:50%; object-fit:cover;}
+.badge{background:var(--gold); color:#1E293B; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;}
+
+/* ---- bottom nav ---- */
+.bottomnav{
+  position:absolute; bottom:0; left:0; right:0; height:76px; background:var(--surface);
+  border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-around;
+  padding-bottom:10px;
+}
+.navitem{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:var(--text2); font-weight:600;}
+.navitem.active{color:var(--primary);}
+.fab{
+  position:absolute; bottom:88px; right:20px; width:54px; height:54px; border-radius:50%;
+  background:var(--primary); display:flex; align-items:center; justify-content:center; font-size:20px;
+  box-shadow:0 10px 24px rgba(14,122,77,.4); color:var(--gold);
+}
+
+/* pattern texture */
+.khatam-bg{
+  background-image:radial-gradient(circle at 20% 20%, rgba(212,175,55,.10) 0, transparent 40%),
+                    radial-gradient(circle at 80% 0%, rgba(255,255,255,.08) 0, transparent 40%);
+}
+.prayer-card{
+  background:linear-gradient(135deg, var(--primary), #0a5c3a);
+  border-radius:var(--radius-lg); padding:20px; color:#fff; position:relative; overflow:hidden;
+}
+.prayer-row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:13px;}
+.prayer-row:last-child{border:none;}
+.ring{width:64px; height:64px; border-radius:50%; border:5px solid rgba(255,255,255,.25); border-top-color:var(--gold);
+  display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;}
+
+.photo{width:100%; border-radius:var(--radius-md); object-fit:cover; display:block;}
+.hero-photo{width:100%; height:220px; object-fit:cover;}
+.tab-row{display:flex; gap:18px; border-bottom:1px solid var(--border); margin-bottom:14px; font-size:12.5px; font-weight:600; color:var(--text2);}
+.tab-row .on{color:var(--primary); border-bottom:2px solid var(--primary); padding-bottom:8px;}
+.tab-row div{padding-bottom:8px;}
+.list-row{display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid var(--border); font-size:13px;}
+.list-row:last-child{border:none;}
+.toggle{width:38px; height:22px; border-radius:999px; background:var(--primary); position:relative;}
+.toggle::after{content:''; position:absolute; width:16px; height:16px; background:#fff; border-radius:50%; top:3px; right:3px;}
+.toggle.off{background:var(--border);}
+.toggle.off::after{left:3px; right:auto;}
+
+/* Admin */
+.admin-shell{width:100%; max-width:1180px; height:700px; background:var(--bg); border-radius:20px; overflow:hidden;
+  display:flex; box-shadow:0 20px 60px rgba(0,0,0,.5); border:1px solid var(--border);}
+.admin-side{width:220px; background:var(--surface); border-right:1px solid var(--border); padding:22px 16px;}
+.admin-side .logo{font-weight:800; font-size:16px; color:var(--primary); margin-bottom:26px; padding-left:8px;}
+.admin-nav a{display:block; padding:11px 14px; border-radius:10px; color:var(--text2); font-size:13px; font-weight:600; margin-bottom:2px;}
+.admin-nav a.on{background:rgba(14,122,77,.1); color:var(--primary); border-left:3px solid var(--primary);}
+.admin-main{flex:1; padding:26px 30px; overflow-y:auto;}
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;}
+.kpi{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;}
+.kpi .num{font-size:24px; font-weight:800; margin:6px 0 4px;}
+.kpi .trend{color:var(--success); font-size:12px; font-weight:600;}
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; height:230px; margin-bottom:20px;}
+.table{width:100%; border-collapse:collapse; font-size:13px;}
+.table th{text-align:left; color:var(--text2); font-weight:600; padding:10px 8px; border-bottom:1px solid var(--border);}
+.table td{padding:12px 8px; border-bottom:1px solid var(--border);}
+.status-pill{padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;}
+.status-pill.paid{background:rgba(34,197,94,.15); color:#16a34a;}
+.status-pill.pending{background:rgba(245,158,11,.15); color:#b45309;}
+
+/* legend note */
+.note{max-width:900px; margin:0 auto 40px; color:#94A3B8; font-size:13.5px; line-height:1.7; background:#111827; border:1px solid #263041; border-radius:16px; padding:20px 24px;}
+.note b{color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>🕌 MasjidConnect — Visual Design Board</h1>
+    <p>High-fidelity screens · Premium Islamic Minimal · Poppins + Noto Naskh Arabic</p>
+  </div>
+  <div class="theme-toggle">
+    <button class="active" onclick="setTheme('light',this)">☀️ Light</button>
+    <button onclick="setTheme('dark',this)">🌙 Dark</button>
+  </div>
+</div>
+
+<div class="note">
+  This board renders every screen live off <b>one shared design system</b> — toggle Light/Dark above and every
+  frame re-themes at once (proof the tokens are consistent, not hand-painted per screen). Real photography uses
+  neutral stock-style placeholders. Gold is reserved only for sacred content (Qur'an card, Qibla/Kaaba, top donation
+  tier) — everywhere else "important" is emerald green, per the design system rule.
+</div>
+
+<!-- ================= AUTH ================= -->
+<div class="board-section">
+<h2>Authentication</h2>
+<div class="board-grid" id="auth"></div>
+</div>
+
+<div class="board-section">
+<h2>Main App</h2>
+<div class="board-grid" id="main"></div>
+</div>
+
+<div class="board-section">
+<h2>Additional Screens</h2>
+<div class="board-grid" id="extra"></div>
+</div>
+
+<div class="board-section">
+<h2>Admin Dashboard (Web)</h2>
+<div class="board-grid" id="admin" style="grid-template-columns:1fr;"></div>
+</div>
+
+<script>
+function setTheme(mode, btn){
+  document.body.setAttribute('data-theme', mode === 'dark' ? 'dark' : 'light');
+  document.querySelectorAll('.theme-toggle button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function frame(label, id, bodyHTML, {statusDark=false, nav=null, fab=false}={}){
+  return `<div class="frame-wrap">
+    <div class="frame-label">${label}</div>
+    <div class="phone" id="${id}">
+      <div class="notch"></div>
+      <div class="statusbar" style="color:${statusDark?'#fff':'var(--text)'}">
+        <span>9:41</span><span>●●●● 📶 🔋</span>
+      </div>
+      <div class="screen-body">${bodyHTML}</div>
+      ${fab?'<div class="fab">🧭</div>':''}
+      ${nav?bottomNav(nav):''}
+    </div>
+  </div>`;
+}
+
+function bottomNav(active){
+  const items=[['🏠','Home'],['🕌','Mosques'],['📅','Events'],['💚','Donate'],['👤','Profile']];
+  return `<div class="bottomnav">${items.map(([icon,label])=>
+    `<div class="navitem ${label===active?'active':''}"><span>${icon}</span><span>${label}</span></div>`).join('')}</div>`;
+}
+
+const P = (seed,w=340,h=160)=>`https://picsum.photos/seed/${seed}/${w}/${h}`;
+
+/* ---------------- AUTH SCREENS ---------------- */
+document.getElementById('auth').innerHTML = [
+
+frame('Splash','splash', `
+  <div class="khatam-bg" style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px;">
+    <div style="width:88px; height:88px; border-radius:26px; background:linear-gradient(135deg,var(--primary),#0a5c3a); display:flex; align-items:center; justify-content:center; font-size:40px;">🕌</div>
+    <h3 class="heading-m">MasjidConnect</h3>
+    <p class="body-s">Connecting Mosques &amp; Communities</p>
+  </div>
+`),
+
+frame('Onboarding · 2 of 3','onb', `
+  <div style="display:flex; justify-content:space-between; padding:6px 0 20px;"><span class="body-s">Skip</span>
+  <span style="display:flex; gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--border);display:inline-block;"></span><span style="width:20px;height:6px;border-radius:6px;background:var(--primary);display:inline-block;"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--border);display:inline-block;"></span></span></div>
+  <div style="height:230px; border-radius:20px; background:linear-gradient(135deg,#e8f6ee,#c9ecd7); display:flex; align-items:center; justify-content:center; font-size:64px; margin-bottom:24px;">📖</div>
+  <h3 class="heading-m" style="margin-bottom:8px;">Never miss a prayer</h3>
+  <p class="body-s">Accurate prayer times and gentle reminders, wherever you are.</p>
+  <div style="position:absolute; bottom:26px; left:20px; right:20px; display:flex; gap:10px;">
+  <button class="btn btn-secondary" style="width:auto; flex:1;">Back</button>
+  <button class="btn btn-primary" style="flex:2;">Next →</button></div>
+`),
+
+frame('Login','login', `
+  <div style="text-align:center; margin:22px 0 24px;">
+    <div style="width:56px; height:56px; margin:0 auto 12px; border-radius:16px; background:var(--primary); display:flex; align-items:center; justify-content:center; font-size:26px;">🕌</div>
+    <h3 class="heading-s">Welcome back</h3>
+  </div>
+  <input class="input" placeholder="Email address">
+  <input class="input" placeholder="Password">
+  <p class="body-s" style="text-align:right; margin:-6px 0 18px; color:var(--primary); font-weight:600;">Forgot password?</p>
+  <button class="btn btn-primary" style="margin-bottom:14px;">Sign In</button>
+  <p class="body-s" style="text-align:center; margin-bottom:14px;">── or continue with ──</p>
+  <button class="btn btn-secondary" style="margin-bottom:20px;">🔵 Google</button>
+  <p class="body-s" style="text-align:center;">Don't have an account? <b style="color:var(--primary);">Create Account</b></p>
+`),
+
+frame('Sign Up','signup', `
+  <h3 class="heading-s" style="margin:20px 0 18px;">Create your account</h3>
+  <input class="input" placeholder="Full name">
+  <input class="input" placeholder="Email address">
+  <input class="input" placeholder="Phone number">
+  <input class="input" placeholder="Password">
+  <div style="height:4px; border-radius:4px; background:var(--border); margin:-8px 0 12px;"><div style="width:60%; height:100%; background:var(--gold); border-radius:4px;"></div></div>
+  <input class="input" placeholder="Confirm password">
+  <button class="btn btn-primary" style="margin:6px 0 14px;">Create Account</button>
+  <p class="body-s" style="text-align:center;">Already have an account? <b style="color:var(--primary);">Sign In</b></p>
+`),
+
+frame('Forgot Password','forgot', `
+  <div style="text-align:center; margin:40px 0 20px;">
+    <div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:rgba(14,122,77,.1); display:flex; align-items:center; justify-content:center; font-size:28px;">🔑</div>
+    <h3 class="heading-s">Reset your password</h3>
+    <p class="body-s" style="margin-top:6px;">We'll send a reset link to your email</p>
+  </div>
+  <input class="input" placeholder="Email address">
+  <button class="btn btn-primary" style="margin-top:6px;">Send Reset Link</button>
+  <p class="body-s" style="text-align:center; margin-top:16px;">Remembered it? <b style="color:var(--primary);">Back to Sign In</b></p>
+`),
+
+].join('');
+
+/* ---------------- MAIN APP SCREENS ---------------- */
+document.getElementById('main').innerHTML = [
+
+frame('Home Dashboard','home', `
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 16px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img class="avatar" src="${P('user1',88,88)}">
+      <div><p class="body-s" style="color:var(--text2); margin:0;">Assalamualaikum</p><h3 class="heading-s" style="margin:0;">Zawwar</h3></div>
+    </div>
+    <span style="font-size:18px;">🔔</span>
+  </div>
+  <div class="prayer-card khatam-bg" style="margin-bottom:14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <p style="font-size:11px; opacity:.8;">NEXT PRAYER</p>
+        <h3 style="font-size:22px; font-weight:700;">Asr · 4:45 PM</h3>
+      </div>
+      <div class="ring">2h 14m</div>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:11px; opacity:.85;">
+      <span>Fajr 4:12</span><span>Dhuhr 12:30</span><span style="color:var(--gold); font-weight:700;">Asr 4:45</span><span>Maghrib 7:02</span><span>Isha 8:30</span>
+    </div>
+  </div>
+  <div class="card" style="border-left:3px solid var(--gold);">
+    <p class="body-s" style="color:var(--gold); font-weight:700; margin-bottom:6px;">📖 VERSE OF THE DAY</p>
+    <p class="arabic" style="font-size:16px; margin-bottom:6px;">وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا</p>
+    <p class="body-s">"And whoever fears Allah, He will make for him a way out." — At-Talaq 65:2</p>
+  </div>
+  <div class="card">
+    <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:4px;">🗣 Hadith of the Day</p>
+    <p class="body-s">"The best among you are those who have the best manners." — Sahih al-Bukhari</p>
+  </div>
+  <h3 class="heading-s" style="margin:16px 0 10px;">Quick Actions</h3>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;">
+    ${['🧭 Qibla','🕌 Mosques','📅 Events','💚 Donate','📚 Classes','🤝 Volunteer'].map(t=>`<div class="card" style="text-align:center; padding:14px 6px; margin:0;"><div style="font-size:20px;">${t.split(' ')[0]}</div><p class="body-s" style="margin-top:4px; font-size:11px;">${t.split(' ')[1]}</p></div>`).join('')}
+  </div>
+  <h3 class="heading-s" style="margin-bottom:10px;">Upcoming Events</h3>
+  <div style="display:flex; gap:10px; overflow-x:auto;">
+    <div class="card" style="min-width:180px; margin:0;"><img class="photo" src="${P('event1',180,90)}" style="height:80px; margin-bottom:8px;"><p class="body-s" style="font-weight:700; color:var(--text);">Community Iftar</p><p class="body-s">Fri, Aug 2</p></div>
+    <div class="card" style="min-width:180px; margin:0;"><img class="photo" src="${P('event2',180,90)}" style="height:80px; margin-bottom:8px;"><p class="body-s" style="font-weight:700; color:var(--text);">Youth Halaqa</p><p class="body-s">Sat, Aug 3</p></div>
+  </div>
+`, {nav:'Home', fab:true}),
+
+frame('Prayer Times','prayer', `
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0;"><h3 class="heading-s">← Prayer Times</h3><span class="chip">Karachi ▾</span></div>
+  <div class="card">
+    ${[['Fajr','4:12 AM',false],['Sunrise','5:41 AM',false],['Dhuhr','12:30 PM',false],['Asr','4:45 PM',true],['Maghrib','7:02 PM',false],['Isha','8:30 PM',false]].map(([n,t,active])=>
+    `<div class="list-row" style="${active?'color:var(--primary); font-weight:700;':''}"><span>${n}</span><span style="display:flex; align-items:center; gap:10px;">${t} <span class="toggle"></span></span></div>`).join('')}
+  </div>
+  <div class="card"><h3 class="heading-s" style="margin-bottom:8px;">Monthly Calendar</h3><p class="body-s">Tap to expand full month view ▾</p></div>
+  <div class="card"><div class="list-row" style="border:none;"><span>Adhan Sound</span><span style="color:var(--primary); font-weight:600;">Makkah ▾</span></div></div>
+`, {nav:'Mosques'}),
+
+frame('Qibla Finder','qibla', `
+  <h3 class="heading-s" style="margin:16px 0 40px;">← Qibla Finder</h3>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
+    <div style="width:220px; height:220px; border-radius:50%; border:3px solid var(--border); position:relative; display:flex; align-items:center; justify-content:center; background:var(--surface);">
+      <div style="position:absolute; top:14px; font-size:11px; color:var(--text2);">N</div>
+      <div style="width:170px; height:170px; border-radius:50%; border:2px dashed var(--gold); display:flex; align-items:center; justify-content:center; transform:rotate(24deg);">
+        <div style="transform:rotate(-24deg); font-size:30px;">🕋</div>
+      </div>
+    </div>
+    <h3 class="heading-m" style="color:var(--gold);">24° to Qibla</h3>
+    <p class="body-s">Hold your phone flat and rotate slowly</p>
+  </div>
+`),
+
+frame('Nearby Mosques','mosques-list', `
+  <input class="input" placeholder="🔍 Search mosques..." style="margin:16px 0 10px;">
+  <div style="margin-bottom:12px;"><span class="chip active">All</span><span class="chip">&lt;1km</span><span class="chip">&lt;5km</span><span class="chip">Jumu'ah</span></div>
+  <div style="height:130px; border-radius:16px; background:linear-gradient(135deg,#dcece2,#c3ded0); margin-bottom:14px; position:relative;">
+    <span style="position:absolute; top:30%; left:30%; font-size:20px;">📍</span>
+    <span style="position:absolute; top:55%; left:60%; font-size:20px;">📍</span>
+    <span style="position:absolute; top:20%; left:70%; font-size:20px; color:var(--gold);">📍</span>
+  </div>
+  ${['Al-Noor Masjid','Baitul Ikram','Masjid Al-Furqan'].map((n,i)=>`
+  <div class="card" style="display:flex; gap:12px; align-items:center;">
+    <img class="photo" src="${P('mosque'+i,80,80)}" style="width:64px; height:64px; flex-shrink:0;">
+    <div style="flex:1;"><h3 class="heading-s" style="font-size:14px;">${n}</h3><p class="body-s">${(0.8+i*0.6).toFixed(1)} km · Fajr 4:12 AM</p></div>
+    <button class="btn btn-secondary" style="width:auto; padding:8px 12px; font-size:11px;">Directions</button>
+  </div>`).join('')}
+`, {nav:'Mosques'}),
+
+frame('Mosque Details','mosque-detail', `
+  <div style="margin:-6px -20px 0;">
+    <img class="hero-photo" src="${P('mosquehero',380,220)}">
+  </div>
+  <div style="display:flex; justify-content:space-between; margin:12px 0 4px;"><h3 class="heading-m">Al-Noor Masjid</h3><span style="color:var(--gold); font-size:18px;">♡</span></div>
+  <p class="body-s" style="margin-bottom:14px;">0.8 km · ★ 4.8 (212 reviews)</p>
+  <div class="tab-row"><div class="on">About</div><div>Prayer</div><div>Events</div><div>Classes</div><div>Gallery</div></div>
+  <p class="body-s" style="margin-bottom:12px;">A community mosque serving the neighborhood since 1998, with daily congregational prayers, weekend Islamic school, and an active volunteer program.</p>
+  <div class="card"><p class="body-s" style="font-weight:700; color:var(--text);">Imam Abdullah Rahman</p><p class="body-s">Leading Friday khutbah since 2015</p></div>
+  <div class="card"><p class="body-s" style="font-weight:700; color:var(--text);">📍 Address</p><p class="body-s">123 Community Ave, Karachi</p></div>
+`, {}),
+
+frame('Events List','events', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Events</h3>
+  <div class="tab-row"><div class="on">Upcoming</div><div>Registered</div><div>Completed</div></div>
+  ${['Community Iftar Night','Youth Halaqa','Quran Memorization Camp'].map((n,i)=>`
+  <div class="card">
+    <img class="photo" src="${P('evt'+i,300,110)}" style="height:100px; margin-bottom:10px;">
+    <p class="body-s" style="color:var(--primary); font-weight:600;">Fri, Aug ${2+i} · Al-Noor Masjid</p>
+    <h3 class="heading-s" style="font-size:15px; margin:4px 0 10px;">${n}</h3>
+    <button class="btn btn-primary" style="padding:10px;">Register</button>
+  </div>`).join('')}
+`, {nav:'Events'}),
+
+frame('Event Details','event-detail', `
+  <div style="margin:-6px -20px 0;"><img class="hero-photo" src="${P('eventdetail',380,200)}"></div>
+  <h3 class="heading-m" style="margin:14px 0 4px;">Community Iftar Night</h3>
+  <p class="body-s" style="margin-bottom:14px;">📅 Fri, Aug 2 · 6:30 PM &nbsp; 📍 Al-Noor Masjid</p>
+  <div class="card"><p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:6px;">About this event</p>
+  <p class="body-s">Join us for a community Iftar with guest speaker Shaykh Ali Hassan. All are welcome — bring family and friends.</p></div>
+  <div class="list-row"><span>🔔 Add reminder</span><span class="toggle"></span></div>
+  <div style="position:absolute; bottom:20px; left:20px; right:20px;"><button class="btn btn-primary">Register Now</button></div>
+`),
+
+frame('Donations','donate', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Donations</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+    ${['General','Zakat','Sadaqah','Ramadan Fund'].map((c,i)=>`<div class="card" style="margin:0; ${i===3?'border:1.5px solid var(--gold);':''}"><div style="font-size:20px;">${['💚','🌙','🤲','✨'][i]}</div><p class="body-s" style="font-weight:700; color:var(--text); margin-top:4px;">${c}</p></div>`).join('')}
+  </div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:8px;">Amount</p>
+  <div style="margin-bottom:16px;"><span class="chip">$5</span><span class="chip active">$10</span><span class="chip">$20</span><span class="chip">Custom</span></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:8px;">Payment Method</p>
+  <div class="card"><div class="list-row"><span>💳 Card ending 4242</span><span>●</span></div><div class="list-row"><span>🍎 Apple Pay</span><span>○</span></div><div class="list-row" style="border:none;"><span>🇬 Google Pay</span><span>○</span></div></div>
+  <button class="btn btn-primary" style="margin-top:16px;">Donate $10</button>
+`, {nav:'Donate'}),
+
+frame('Donation Success','donate-success', `
+  <div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px;">
+    <div style="width:80px; height:80px; border-radius:50%; background:rgba(34,197,94,.15); display:flex; align-items:center; justify-content:center; font-size:38px;">✅</div>
+    <h3 class="heading-m">Jazakum Allahu Khairan</h3>
+    <p class="body-s">Your donation of <b style="color:var(--text);">$10</b> to Zakat was received</p>
+    <div style="display:flex; gap:10px; margin-top:10px; width:100%;">
+      <button class="btn btn-secondary">Share</button><button class="btn btn-secondary">Receipt</button>
+    </div>
+  </div>
+`),
+
+frame('Classes','classes', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Classes</h3>
+  <div style="margin-bottom:14px;"><span class="chip active">Quran</span><span class="chip">Islamic Studies</span><span class="chip">Arabic</span><span class="chip">Kids</span></div>
+  ${['Tajweed Fundamentals','Hifz Circle','Qira'+"'"+'at Basics'].map((n,i)=>`
+  <div class="card" style="display:flex; gap:12px;">
+    <img class="photo" src="${P('class'+i,80,80)}" style="width:64px; height:64px;">
+    <div style="flex:1;"><h3 class="heading-s" style="font-size:14px;">${n}</h3><p class="body-s">Ustadh Ahmed · 6 weeks</p></div>
+  </div>`).join('')}
+`),
+
+frame('Volunteer Opportunities','volunteer', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Volunteer</h3>
+  ${['🍲 Food Distribution','🎪 Event Management','📚 Teaching','🧹 Mosque Maintenance'].map(t=>`
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <div><p class="body-s" style="font-weight:700; color:var(--text);">${t}</p><p class="body-s">Sat · 9 AM · 2 hrs</p></div>
+    <button class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:11px;">Apply</button>
+  </div>`).join('')}
+  <div class="card" style="background:var(--primary); color:#fff; margin-top:6px;">
+    <p style="font-size:12px; opacity:.85;">YOUR IMPACT</p>
+    <h3 style="font-size:24px; font-weight:800; margin:4px 0;">14 hrs</h3>
+    <p style="font-size:12px; opacity:.85;">2 upcoming tasks</p>
+  </div>
+`),
+
+frame('Notifications','notifs', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Notifications</h3>
+  <div style="margin-bottom:12px;"><span class="chip active">All</span><span class="chip">Prayer</span><span class="chip">Events</span></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:8px;">Today</p>
+  <div class="card" style="display:flex; gap:10px;"><span>🕌</span><div><p class="body-s" style="color:var(--text);">Asr in 15 minutes</p><p class="body-s">2m ago</p></div></div>
+  <div class="card" style="display:flex; gap:10px;"><span>🎉</span><div><p class="body-s" style="color:var(--text);">New event: Iftar Night</p><p class="body-s">1h ago</p></div></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin:12px 0 8px;">Earlier</p>
+  <div class="card" style="display:flex; gap:10px;"><span>💚</span><div><p class="body-s" style="color:var(--text);">Donation received</p><p class="body-s">Yesterday</p></div></div>
+`),
+
+frame('Profile','profile', `
+  <div style="text-align:center; margin:20px 0 20px;">
+    <img class="avatar" src="${P('user2',96,96)}" style="width:80px; height:80px; margin:0 auto 10px;">
+    <h3 class="heading-s">Zawwar Khan</h3><p class="body-s">zawwar@email.com</p>
+  </div>
+  <div class="card">
+    ${[['🕌 Saved Mosques','3'],['💚 Donation History',''],['📅 Event Registrations',''],['⚙️ Settings','']].map(([l,b])=>`<div class="list-row"><span>${l}</span><span>${b?`<span class="badge">${b}</span>`:''} ›</span></div>`).join('')}
+  </div>
+  <button class="btn" style="color:var(--error); background:transparent; margin-top:10px;">Logout</button>
+`, {nav:'Profile'}),
+
+frame('Settings','settings', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">← Settings</h3>
+  <div class="card">
+    <div class="list-row"><span>🔔 Notifications</span><span>›</span></div>
+    <div class="list-row"><span>🕌 Prayer Alerts</span><span>›</span></div>
+    <div class="list-row"><span>🌐 Language</span><span>English ▾</span></div>
+    <div class="list-row" style="border:none;"><span>🎨 Theme</span><span class="chip active" style="margin:0;">Dark</span></div>
+  </div>
+  <div class="card"><div class="list-row"><span>🔒 Privacy</span><span>›</span></div><div class="list-row" style="border:none;"><span>ℹ️ About App</span><span>›</span></div></div>
+`),
+
+].join('');
+
+/* ---------------- ADDITIONAL SCREENS ---------------- */
+document.getElementById('extra').innerHTML = [
+
+frame('Search','search', `
+  <input class="input" placeholder="🔍 Search mosques, events, classes..." style="margin:16px 0 12px;">
+  <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:8px;">Recent Searches</p>
+  <div style="margin-bottom:16px;"><span class="chip">Jumu'ah near me</span><span class="chip">Tajweed classes</span></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:8px;">Suggested</p>
+  ${['Al-Noor Masjid','Community Iftar Night','Tajweed Fundamentals'].map(n=>`<div class="list-row"><span>🔎 ${n}</span><span>›</span></div>`).join('')}
+`),
+
+frame('Saved Mosques','saved', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Saved Mosques</h3>
+  ${['Al-Noor Masjid','Masjid Al-Furqan'].map((n,i)=>`
+  <div class="card" style="display:flex; gap:12px; align-items:center;">
+    <img class="photo" src="${P('saved'+i,80,80)}" style="width:60px; height:60px;">
+    <div style="flex:1;"><h3 class="heading-s" style="font-size:14px;">${n}</h3><p class="body-s">${(0.8+i).toFixed(1)} km</p></div>
+    <span style="color:var(--gold);">♥</span>
+  </div>`).join('')}
+`),
+
+frame('Donation History','donation-history', `
+  <h3 class="heading-m" style="margin:16px 0 12px;">Donation History</h3>
+  ${[['Zakat','$50','Jul 12'],['Ramadan Fund','$25','Jun 28'],['General','$10','May 15']].map(([c,a,d])=>`
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <div><p class="body-s" style="font-weight:700; color:var(--text);">${c}</p><p class="body-s">${d}</p></div>
+    <h3 class="heading-s">${a}</h3>
+  </div>`).join('')}
+`),
+
+frame('Event Registration','event-reg', `
+  <h3 class="heading-m" style="margin:16px 0 14px;">Register</h3>
+  <p class="body-s" style="margin-bottom:14px;">Community Iftar Night · Fri, Aug 2</p>
+  <input class="input" placeholder="Full name">
+  <input class="input" placeholder="Contact number">
+  <input class="input" placeholder="Number of guests">
+  <button class="btn btn-primary" style="margin-top:6px;">Confirm Registration</button>
+`),
+
+frame('States: Empty / Error / Success','states', `
+  <p class="body-s" style="font-weight:700; color:var(--text); margin:16px 0 8px;">Empty state</p>
+  <div class="card" style="text-align:center; padding:26px 14px;"><div style="font-size:30px;">🌙</div><p class="body-s" style="margin-top:8px;">May Allah bless your community.<br>No events available right now.</p></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin:16px 0 8px;">Error state</p>
+  <div class="card" style="text-align:center; padding:26px 14px;"><div style="font-size:30px;">⚠️</div><p class="body-s" style="margin-top:8px; color:var(--error);">Couldn't load this mosque</p><button class="btn btn-secondary" style="margin-top:10px; width:auto; padding:8px 16px; font-size:12px;">Retry</button></div>
+  <p class="body-s" style="font-weight:700; color:var(--text); margin:16px 0 8px;">Success state</p>
+  <div class="card" style="text-align:center; padding:26px 14px;"><div style="font-size:30px;">✅</div><p class="body-s" style="margin-top:8px; color:var(--success);">Registration confirmed</p></div>
+`),
+
+].join('');
+
+/* ---------------- ADMIN DASHBOARD ---------------- */
+document.getElementById('admin').innerHTML = `
+<div class="frame-wrap">
+<div class="frame-label">Admin — Dashboard Overview</div>
+<div class="admin-shell">
+  <div class="admin-side">
+    <div class="logo">🕌 MasjidConnect</div>
+    <div class="admin-nav">
+      <a class="on">📊 Dashboard</a><a>🕌 Mosques</a><a>📅 Events</a><a>💚 Donations</a><a>🤝 Volunteers</a><a>📚 Classes</a><a>📣 Announcements</a><a>⚙️ Settings</a>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h3 class="heading-m">Dashboard</h3>
+      <div style="display:flex; gap:10px; align-items:center;"><span class="chip active">This Month</span><img class="avatar" src="${P('admin1',60,60)}" style="width:36px; height:36px;"></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><p class="body-s">Total Donations</p><div class="num">$12,400</div><span class="trend">↑ 12%</span></div>
+      <div class="kpi"><p class="body-s">Active Users</p><div class="num">1,204</div><span class="trend">↑ 5%</span></div>
+      <div class="kpi"><p class="body-s">Events</p><div class="num">8</div><span class="trend">↑ 2</span></div>
+      <div class="kpi"><p class="body-s">Volunteers</p><div class="num">54</div><span class="trend">↑ 9%</span></div>
+    </div>
+    <div class="chart-card">
+      <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:14px;">Revenue — Last 6 months</p>
+      <svg width="100%" height="150" viewBox="0 0 500 150">
+        <polyline points="0,120 80,100 160,110 240,60 320,80 400,30 480,45" fill="none" stroke="#0E7A4D" stroke-width="3"/>
+        <polyline points="0,120 80,100 160,110 240,60 320,80 400,30 480,45 480,150 0,150" fill="rgba(14,122,77,0.08)" stroke="none"/>
+      </svg>
+    </div>
+    <p class="body-s" style="font-weight:700; color:var(--text); margin-bottom:10px;">Recent Donations</p>
+    <table class="table">
+      <tr><th>Donor</th><th>Category</th><th>Amount</th><th>Status</th></tr>
+      <tr><td>Ahmed R.</td><td>Zakat</td><td>$50</td><td><span class="status-pill paid">Paid</span></td></tr>
+      <tr><td>Fatima S.</td><td>Ramadan Fund</td><td>$25</td><td><span class="status-pill paid">Paid</span></td></tr>
+      <tr><td>Yusuf K.</td><td>Construction</td><td>$200</td><td><span class="status-pill pending">Pending</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>`;
+</script>
+</body>
+</html>
